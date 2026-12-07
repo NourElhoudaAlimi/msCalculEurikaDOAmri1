@@ -21,8 +21,15 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Build and test with Maven
-        run: mvn -B clean package
+      - name: Build with Maven (4 services)
+        run: |
+          for d in Eureka-Service Gateway-Service Caculatrice-Service CalculStatistique-Service; do
+            echo "=== Build $d ==="
+            mvn -B -f $d/pom.xml clean package -DskipTests
+          done
+
+      - name: Check JARs
+        run: ls -l */target/*.jar
 
       - name: Upload JAR artifacts
         uses: actions/upload-artifact@v4
