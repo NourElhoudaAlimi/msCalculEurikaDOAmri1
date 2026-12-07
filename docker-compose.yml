@@ -78,9 +78,35 @@ services:
     networks:
       - micro-net
 
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - calculatrice-service
+      - calculstatistique-service
+    networks:
+      - micro-net
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - micro-net
+
 networks:
   micro-net:
     driver: bridge
 
 volumes:
   mysql-data:
+  grafana-data:
