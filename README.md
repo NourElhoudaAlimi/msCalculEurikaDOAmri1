@@ -240,6 +240,4 @@ Pour lire les logs d'un conteneur :
 docker compose logs -f calculatrice-service
 ```
 
-## Auteur
 
-Projet réalisé dans le cadre du Master 1 (FSS) par **nouralimi**.
