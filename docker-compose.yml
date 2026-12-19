@@ -20,7 +20,7 @@ services:
 
   eureka-server:
     build: ./Eureka-Service
-    image: eureka-service
+    image: nouralimi/eureka-service:latest
     container_name: eureka-server
     ports:
       - "8761:8761"
@@ -29,7 +29,7 @@ services:
 
   calculatrice-service:
     build: ./Caculatrice-Service
-    image: calculatrice-service
+    image: nouralimi/calculatrice-service:latest
     container_name: calculatrice-service
     ports:
       - "8084:8084"
@@ -50,7 +50,7 @@ services:
 
   calculstatistique-service:
     build: ./CalculStatistique-Service
-    image: calculstatistique-service
+    image: nouralimi/calculstatistique-service:latest
     container_name: calculstatistique-service
     ports:
       - "8083:8083"
@@ -65,7 +65,7 @@ services:
 
   gateway-service:
     build: ./Gateway-Service
-    image: gateway-service
+    image: nouralimi/gateway-service:latest
     container_name: gateway-service
     ports:
       - "8181:8181"
